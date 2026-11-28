@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Dashboard | Community Bulletin Board</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop"></div>
+
+    <!-- App Left Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="sidebar-brand-icon">
+            <i class="fas fa-clipboard-list"></i>
+          </div>
+          <span>CommunityBoard</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="sidebar-link active" id="navLinkDashboard">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="sidebar-link" id="navLinkAllPosts">
+          <i class="fas fa-stream"></i>
+          <span>All Posts</span>
+        </a>
+        <a href="my-posts.html" class="sidebar-link" id="navLinkMyPostsPage">
+          <i class="fas fa-newspaper"></i>
+          <span>My Posts</span>
+        </a>
+        <a href="#" class="sidebar-link" id="navLinkSavedPosts">
+          <i class="fas fa-bookmark"></i>
+          <span>Saved Posts</span>
+        </a>
+
+        <div class="nav-section-title">User Space</div>
+        <a href="profile.html" class="sidebar-link" id="navLinkProfile">
+          <i class="fas fa-user-circle"></i>
+          <span>My Profile</span>
+        </a>
+        <a href="create-post.html" class="sidebar-link" id="navLinkCreatePost">
+          <i class="fas fa-pen-square"></i>
+          <span>Create Post</span>
+        </a>
+
+        <!-- Admin Access Link (Visible only to administrators) -->
+        <div class="nav-section-title" id="adminSectionTitle">Administration</div>
+        <a href="admin.html" class="sidebar-link admin-link" id="adminSidebarLink">
+          <i class="fas fa-user-shield"></i>
+          <span>Admin Portal</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar User Footer -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <img class="avatar avatar-sm" id="sidebarUserAvatar" src="" alt="User">
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+            <div class="sidebar-user-role" id="sidebarUserRole">Member</div>
+          </div>
+          <button class="btn btn-outline btn-sm logout-trigger" title="Log Out" style="padding: 4px 8px; border-color: transparent;">
+            <i class="fas fa-sign-out-alt" style="color: var(--danger);"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- App Main Body -->
+    <div class="app-main">
+      <!-- Top Navigation Bar -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle navigation drawer">
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <!-- Topbar Live Search -->
+          <div class="topbar-search-form">
+            <i class="fas fa-search"></i>
+            <input type="text" class="topbar-search-input" placeholder="Search notices, tags, neighbors...">
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Notification Bell & Dropdown -->
+          <div class="notification-wrapper">
+            <button class="topbar-btn" id="notificationBtn" aria-label="Notifications" title="Notifications">
+              <i class="far fa-bell"></i>
+              <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifications</h4>
+                <button class="notification-mark-all" id="markAllNotificationsBtn">Mark all read</button>
+              </div>
+              <ul class="notification-list" id="notificationList">
+                <!-- Notifications loaded dynamically -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Menu Dropdown -->
+          <div class="user-menu-wrapper">
+            <button class="user-profile-btn" id="userMenuBtn">
+              <img class="avatar avatar-sm" id="topbarUserAvatar" src="" alt="Avatar">
+              <span class="user-profile-name" id="topbarUserName">Member</span>
+              <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+            </button>
+
+            <div class="user-dropdown" id="userDropdown">
+              <a href="profile.html" class="user-dropdown-item">
+                <i class="fas fa-user-circle"></i> View Profile
+              </a>
+              <a href="my-posts.html" class="user-dropdown-item">
+                <i class="fas fa-newspaper"></i> Manage Posts
+              </a>
+              <a href="create-post.html" class="user-dropdown-item">
+                <i class="fas fa-plus-circle"></i> Create Post
+              </a>
+              <div class="user-dropdown-divider"></div>
+              <a href="#" class="user-dropdown-item logout logout-trigger">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Main Content Stream -->
+      <main class="dashboard-content">
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+          <div class="welcome-text">
+            <h1>Hello, <span id="welcomeUserName">Neighbor</span>! 👋</h1>
+            <p>Welcome to your community hub. Check out today's neighborhood updates, announcements, and events.</p>
+          </div>
+          <div class="welcome-actions">
+            <a href="create-post.html" class="btn btn-secondary btn-lg" style="background: #FFFFFF; color: var(--primary) !important;">
+              <i class="fas fa-plus"></i> Create New Post
+            </a>
+          </div>
+        </section>
+
+        <!-- Community Statistics Grid -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fas fa-newspaper"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotalPosts">0</span>
+              <span class="stat-label">Total Posts</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotalMembers">0</span>
+              <span class="stat-label">Registered Members</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-comments"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotalComments">0</span>
+              <span class="stat-label">Community Comments</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="fas fa-tags"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotalCategories">0</span>
+              <span class="stat-label">Active Categories</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Feed Filtering Controls -->
+        <section class="feed-controls-wrapper">
+          <div class="feed-header-row">
+            <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-main); display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-stream" style="color: var(--primary);"></i>
+              <span>Community Feed</span>
+              <span class="badge badge-neutral" id="feedResultsCount" style="margin-left: 6px;">Loading...</span>
+            </div>
+
+            <!-- Sorting Select -->
+            <div class="feed-sorting-box">
+              <label for="feedSortSelect" class="sort-label">Sort by:</label>
+              <select id="feedSortSelect" class="sort-select">
+                <option value="latest">Latest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="popular">Most Popular (Likes)</option>
+                <option value="commented">Most Commented</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="category-pills-row" id="categoryPillsContainer">
+            <!-- Dynamically populated category pills -->
+          </div>
+        </section>
+
+        <!-- Feed Stream & Side Widgets Layout -->
+        <div class="feed-layout-grid">
+          <!-- Main Post Feed -->
+          <div class="feed-stream" id="postFeedContainer">
+            <!-- Dynamic post cards rendered here -->
+          </div>
+
+          <!-- Right Sidebar Widgets -->
+          <aside class="feed-widget-sidebar">
+            <!-- Category Directory Widget -->
+            <div class="widget-card">
+              <h3 class="widget-title">
+                <i class="fas fa-folder" style="color: var(--primary);"></i>
+                <span>Categories</span>
+              </h3>
+              <ul class="widget-categories-list" id="widgetCategoriesList">
+                <!-- Dynamically populated categories -->
+              </ul>
+            </div>
+
+            <!-- Community Guidelines Card -->
+            <div class="widget-card" style="background-color: var(--primary-light); border-color: var(--primary-border);">
+              <h3 class="widget-title" style="color: var(--primary);">
+                <i class="fas fa-heart"></i>
+                <span>Neighborhood Code</span>
+              </h3>
+              <ul class="guidelines-list" style="color: #4338CA;">
+                <li>Be polite and respectful to all neighbors</li>
+                <li>Keep trade and sale posts honest</li>
+                <li>Respect privacy and personal property</li>
+                <li>Flag inappropriate content to moderators</li>
+              </ul>
+            </div>
+
+            <!-- Quick Civic Links -->
+            <div class="widget-card">
+              <h3 class="widget-title">
+                <i class="fas fa-life-ring" style="color: var(--info);"></i>
+                <span>Civic Resources</span>
+              </h3>
+              <div style="font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px;">
+                <div><strong>📞 Non-Emergency Services:</strong> 311</div>
+                <div><strong>🚒 Neighborhood Fire Station:</strong> (555) 019-2834</div>
+                <div><strong>📚 District Public Library:</strong> (555) 018-9921</div>
+                <div><strong>🏥 Community Health Center:</strong> (555) 014-4320</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/comments.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

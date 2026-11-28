@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile | Community Bulletin Board</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+
+  <style>
+    .profile-hero-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .profile-banner-bg {
+      height: 140px;
+      background: linear-gradient(135deg, #6C63FF 0%, #4D44E0 100%);
+      position: relative;
+    }
+
+    .profile-info-row {
+      padding: 0 32px 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      position: relative;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .profile-avatar-wrapper {
+      margin-top: -60px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-avatar-large {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--radius-full);
+      object-fit: cover;
+      border: 4px solid #FFFFFF;
+      box-shadow: var(--shadow-md);
+      background: #FFFFFF;
+    }
+
+    .profile-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 20px 32px;
+      border-top: 1px solid var(--border-color);
+      background-color: #FAFAFD;
+    }
+
+    .profile-stat-box {
+      text-align: center;
+    }
+
+    .profile-stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .profile-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 768px) {
+      .profile-info-row {
+        padding: 0 20px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .profile-stats-row {
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <div class="sidebar-backdrop"></div>
+
+    <!-- App Left Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="sidebar-brand-icon"><i class="fas fa-clipboard-list"></i></div>
+          <span>CommunityBoard</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="fas fa-stream"></i>
+          <span>All Posts</span>
+        </a>
+        <a href="my-posts.html" class="sidebar-link">
+          <i class="fas fa-newspaper"></i>
+          <span>My Posts</span>
+        </a>
+
+        <div class="nav-section-title">User Space</div>
+        <a href="profile.html" class="sidebar-link active">
+          <i class="fas fa-user-circle"></i>
+          <span>My Profile</span>
+        </a>
+        <a href="create-post.html" class="sidebar-link">
+          <i class="fas fa-pen-square"></i>
+          <span>Create Post</span>
+        </a>
+
+        <div class="nav-section-title">Administration</div>
+        <a href="admin.html" class="sidebar-link admin-link" id="adminSidebarLink">
+          <i class="fas fa-user-shield"></i>
+          <span>Admin Portal</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <img class="avatar avatar-sm" id="sidebarUserAvatar" src="" alt="User">
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+            <div class="sidebar-user-role" id="sidebarUserRole">Member</div>
+          </div>
+          <button class="btn btn-outline btn-sm logout-trigger" title="Log Out" style="padding: 4px 8px; border-color: transparent;">
+            <i class="fas fa-sign-out-alt" style="color: var(--danger);"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- App Main Body -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle drawer">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div style="font-weight: 700; font-size: 1.15rem; color: var(--text-main);">
+            <i class="fas fa-id-badge" style="color: var(--primary); margin-right: 6px;"></i> Member Profile
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Notification Bell -->
+          <div class="notification-wrapper">
+            <button class="topbar-btn" id="notificationBtn" aria-label="Notifications" title="Notifications">
+              <i class="far fa-bell"></i>
+              <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+            </button>
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifications</h4>
+                <button class="notification-mark-all" id="markAllNotificationsBtn">Mark all read</button>
+              </div>
+              <ul class="notification-list" id="notificationList"></ul>
+            </div>
+          </div>
+
+          <!-- User Profile Menu -->
+          <div class="user-menu-wrapper">
+            <button class="user-profile-btn" id="userMenuBtn">
+              <img class="avatar avatar-sm" id="topbarUserAvatar" src="" alt="Avatar">
+              <span class="user-profile-name" id="topbarUserName">Member</span>
+              <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="profile.html" class="user-dropdown-item"><i class="fas fa-user-circle"></i> View Profile</a>
+              <a href="create-post.html" class="user-dropdown-item"><i class="fas fa-plus-circle"></i> Create Post</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="#" class="user-dropdown-item logout logout-trigger"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- Profile Banner & Hero Card -->
+        <article class="profile-hero-card">
+          <div class="profile-banner-bg"></div>
+
+          <div class="profile-info-row">
+            <div style="display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap;">
+              <div class="profile-avatar-wrapper">
+                <img id="profileAvatar" class="profile-avatar-large" src="" alt="Profile Photo">
+              </div>
+
+              <div>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px;">
+                  <h1 id="profileName" style="font-size: 1.8rem;">Loading Name...</h1>
+                  <span id="profileRoleBadge" class="badge badge-primary">Member</span>
+                </div>
+                <div class="muted" style="font-size: 0.95rem; margin-bottom: 8px;">
+                  <span id="profileUsername">@username</span> • <span id="profileEmail">email@domain</span>
+                </div>
+                <div class="muted" style="font-size: 0.85rem;">
+                  <i class="far fa-calendar-alt"></i> Joined <span id="profileJoinDate">Month Year</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Edit Profile Action Button -->
+            <div>
+              <button class="btn btn-outline" id="btnOpenEditProfile">
+                <i class="fas fa-user-edit"></i> Edit Profile
+              </button>
+            </div>
+          </div>
+
+          <!-- User Bio -->
+          <div style="padding: 0 32px 20px;">
+            <p id="profileBio" style="font-size: 0.975rem; color: #374151; line-height: 1.6; max-width: 800px; margin: 0;"></p>
+          </div>
+
+          <!-- Profile Stats Row -->
+          <div class="profile-stats-row">
+            <div class="profile-stat-box">
+              <div class="profile-stat-value" id="profileTotalPosts">0</div>
+              <div class="profile-stat-label">Published Posts</div>
+            </div>
+            <div class="profile-stat-box">
+              <div class="profile-stat-value" id="profileTotalLikes">0</div>
+              <div class="profile-stat-label">Likes Received</div>
+            </div>
+            <div class="profile-stat-box">
+              <div class="profile-stat-value" id="profileTotalSaved">0</div>
+              <div class="profile-stat-label">Saved Posts</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tabs: My Contributions vs Saved Posts -->
+        <div style="display: flex; gap: 10px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color);">
+          <button class="admin-tab-btn active" id="tabBtnPosts">
+            <i class="fas fa-newspaper"></i> My Contributions
+          </button>
+          <button class="admin-tab-btn" id="tabBtnSaved">
+            <i class="fas fa-bookmark"></i> Bookmarked Posts
+          </button>
+        </div>
+
+        <!-- Feed Container for Profile Tabs -->
+        <div class="feed-stream" id="profilePostsFeed">
+          <!-- Posts loaded here -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-backdrop" id="editProfileModal">
+    <div class="modal" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Your Profile</h3>
+        <button class="modal-close" id="closeEditProfileModal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="required">*</span></label>
+          <input type="text" class="form-control" id="editFullName" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Username <span class="required">*</span></label>
+          <input type="text" class="form-control" id="editUsername" required>
+          <div class="form-hint">Must be 3-20 alphanumeric characters or underscores.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bio / About You</label>
+          <textarea class="form-control" id="editBio" rows="3" placeholder="Share a few words about your interests in the neighborhood..."></textarea>
+        </div>
+
+        <!-- Avatar Selection -->
+        <div class="form-group">
+          <label class="form-label">Profile Avatar</label>
+          <div class="avatar-selection-box">
+            <img id="editAvatarPreview" class="avatar-preview" src="" alt="Avatar">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="avatar-presets">
+                <button type="button" class="avatar-preset-btn" data-url="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&h=200&q=80" title="Priya">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&h=200&q=80" alt="1">
+                </button>
+                <button type="button" class="avatar-preset-btn" data-url="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80" title="Rohan">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80" alt="2">
+                </button>
+                <button type="button" class="avatar-preset-btn" data-url="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&h=200&q=80" title="Ananya">
+                  <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&h=200&q=80" alt="3">
+                </button>
+                <button type="button" class="avatar-preset-btn" data-url="https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=200&h=200&q=80" title="Vikram">
+                  <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=200&h=200&q=80" alt="4">
+                </button>
+              </div>
+              <label for="editCustomAvatar" class="btn btn-outline btn-sm" style="cursor: pointer; display: inline-flex;">
+                <i class="fas fa-upload"></i> Upload Image
+              </label>
+              <input type="file" id="editCustomAvatar" accept="image/*" style="display: none;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="cancelEditProfileBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveEditProfileBtn">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/comments.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

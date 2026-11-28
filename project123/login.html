@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Community Bulletin Board</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <!-- Visual Left Branding Panel -->
+    <div class="auth-sidebar">
+      <a href="index.html" class="auth-sidebar-brand">
+        <i class="fas fa-clipboard-list"></i>
+        <span>CommunityBoard</span>
+      </a>
+
+      <div class="auth-sidebar-content">
+        <h1 class="auth-sidebar-title">Welcome back to your neighborhood.</h1>
+        <p class="auth-sidebar-subtitle">
+          Sign in to view real-time announcements, RSVP for community events, trade items locally, and stay in touch with your neighbors.
+        </p>
+
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon"><i class="fas fa-check"></i></div>
+            <span>Instant access to 8 community categories</span>
+          </div>
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon"><i class="fas fa-bell"></i></div>
+            <span>Real-time notifications on your contributions</span>
+          </div>
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <span>Respectful, moderated, and verified space</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-sidebar-footer">
+        &copy; 2025 Community Bulletin Board • Prototype Edition
+      </div>
+    </div>
+
+    <!-- Main Auth Form Panel -->
+    <div class="auth-main">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2 class="auth-header-title">Sign In</h2>
+          <p class="auth-header-desc">Enter your credentials or use a quick demo login account below.</p>
+        </div>
+
+        <!-- Security Disclaimer Box -->
+        <div class="security-notice-box">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <strong>Prototype Security Notice:</strong> Client-side authentication uses browser LocalStorage for prototype demonstration. In a production release, password hashing and session tokens are enforced server-side.
+          </div>
+        </div>
+
+        <!-- Demo Accounts Quick Login Box -->
+        <div class="demo-accounts-box">
+          <div class="demo-accounts-title">
+            <i class="fas fa-shield-alt"></i> 1-Click Demo Administrator
+          </div>
+          <button type="button" class="btn-demo" id="demoAdminLoginBtn" title="Login as Raj Kommineni (Administrator)" style="width: 100%;">
+            <img class="avatar avatar-xs" src="images/admin-raj-avatar.jpg" alt="Raj" style="object-position: top;">
+            <div>
+              <div style="font-weight: 700;">Raj Kommineni</div>
+              <div class="muted" style="font-size: 0.7rem;">@admin (Administrator)</div>
+            </div>
+            <span class="btn-demo-badge admin" style="margin-left: auto;">Admin</span>
+          </button>
+        </div>
+
+        <div class="auth-divider">
+          <span>OR SIGN IN WITH CREDENTIALS</span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <div class="form-error" id="loginGeneralError" style="margin-bottom: 16px;"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="identifier">Email or Username <span class="required">*</span></label>
+            <div class="input-icon-wrapper">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" class="form-control" id="identifier" placeholder="admin or admin@community.local" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password <span class="required">*</span></label>
+            <div class="input-icon-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" class="form-control" id="password" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" class="input-action toggle-password-btn" data-target="password" title="Toggle password visibility">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-actions">
+            <label class="form-check">
+              <input type="checkbox" id="rememberMe">
+              <span>Remember me</span>
+            </label>
+            <a href="#" id="forgotPasswordBtn" style="font-size: 0.85rem; font-weight: 600;">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">
+            <i class="fas fa-sign-in-alt"></i> Sign In to Account
+          </button>
+
+          <div class="auth-footer">
+            Don't have an account yet? <a href="register.html" style="font-weight: 700;">Create one now</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.Auth.initLogin();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | Community Bulletin Board</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+  <div class="app-layout">
+    <div class="sidebar-backdrop"></div>
+
+    <!-- App Left Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="sidebar-brand-icon" style="background: linear-gradient(135deg, #EF4444, #DC2626);"><i class="fas fa-shield-alt"></i></div>
+          <span>AdminPanel</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Public Views</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="fas fa-th-large"></i>
+          <span>Community Dashboard</span>
+        </a>
+        <a href="my-posts.html" class="sidebar-link">
+          <i class="fas fa-newspaper"></i>
+          <span>My Posts</span>
+        </a>
+        <a href="profile.html" class="sidebar-link">
+          <i class="fas fa-user-circle"></i>
+          <span>My Profile</span>
+        </a>
+
+        <div class="nav-section-title">Administration</div>
+        <a href="admin.html" class="sidebar-link admin-link active" id="adminSidebarLink">
+          <i class="fas fa-user-shield"></i>
+          <span>Admin Portal</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <img class="avatar avatar-sm" id="sidebarUserAvatar" src="" alt="User">
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebarUserName">Raj Kommineni</div>
+            <div class="sidebar-user-role" id="sidebarUserRole">Administrator</div>
+          </div>
+          <button class="btn btn-outline btn-sm logout-trigger" title="Log Out" style="padding: 4px 8px; border-color: transparent;">
+            <i class="fas fa-sign-out-alt" style="color: var(--danger);"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- App Main Body -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle drawer">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div style="font-weight: 700; font-size: 1.15rem; color: #DC2626;">
+            <i class="fas fa-user-shield" style="margin-right: 6px;"></i> Community Administration Portal
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Notification Bell -->
+          <div class="notification-wrapper">
+            <button class="topbar-btn" id="notificationBtn" aria-label="Notifications" title="Notifications">
+              <i class="far fa-bell"></i>
+              <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+            </button>
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifications</h4>
+                <button class="notification-mark-all" id="markAllNotificationsBtn">Mark all read</button>
+              </div>
+              <ul class="notification-list" id="notificationList"></ul>
+            </div>
+          </div>
+
+          <!-- User Profile Menu -->
+          <div class="user-menu-wrapper">
+            <button class="user-profile-btn" id="userMenuBtn">
+              <img class="avatar avatar-sm" id="topbarUserAvatar" src="" alt="Avatar">
+              <span class="user-profile-name" id="topbarUserName">Admin</span>
+              <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="dashboard.html" class="user-dropdown-item"><i class="fas fa-th-large"></i> Dashboard</a>
+              <a href="profile.html" class="user-dropdown-item"><i class="fas fa-user-circle"></i> View Profile</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="#" class="user-dropdown-item logout logout-trigger"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- Security Architecture Banner -->
+        <div class="security-notice-box" style="background-color: #FEF2F2; border-color: #FCA5A5; color: #991B1B;">
+          <i class="fas fa-shield-alt" style="color: #DC2626; font-size: 1.3rem;"></i>
+          <div>
+            <strong>Administrator Authorization Notice:</strong> In a production enterprise system, all administrative actions (user suspension, post deletion, report review) are validated using cryptographic session tokens and server-side role checks. Frontend access checks alone serve as a demonstration interface.
+          </div>
+        </div>
+
+        <!-- Admin Overview Metrics Grid -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-users-cog"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="adminStatUsers">0</span>
+              <span class="stat-label">Total Users</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fas fa-clipboard-check"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="adminStatPosts">0</span>
+              <span class="stat-label">Total Posts</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-comments"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="adminStatComments">0</span>
+              <span class="stat-label">Total Comments</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="fas fa-flag"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="adminStatReports">0</span>
+              <span class="stat-label">Pending Reports</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="admin-tab-nav">
+          <button class="admin-tab-btn active" data-tab="reports">
+            <i class="fas fa-flag"></i> Moderation Reports
+          </button>
+          <button class="admin-tab-btn" data-tab="users">
+            <i class="fas fa-users"></i> User Management
+          </button>
+          <button class="admin-tab-btn" data-tab="posts">
+            <i class="fas fa-newspaper"></i> Post Management
+          </button>
+          <button class="admin-tab-btn" data-tab="categories">
+            <i class="fas fa-tags"></i> Category Management
+          </button>
+        </div>
+
+        <!-- 1. Reports Management Panel -->
+        <section class="admin-tab-panel" id="panel_reports">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <h3 style="font-size: 1.2rem;">Community Moderation Queue</h3>
+            <span class="muted" style="font-size: 0.85rem;">Review reports submitted by neighbors</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="cbb-table">
+              <thead>
+                <tr>
+                  <th>Report ID</th>
+                  <th>Flag Reason & Details</th>
+                  <th>Reported Post</th>
+                  <th>Reported By</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminReportsTableBody">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. User Management Panel -->
+        <section class="admin-tab-panel" id="panel_users" style="display: none;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+            <h3 style="font-size: 1.2rem;">Registered Community Members</h3>
+            <div style="max-width: 300px; width: 100%;">
+              <input type="text" class="form-control" id="searchUsersInput" placeholder="Search members by name, email, or @user...">
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="cbb-table">
+              <thead>
+                <tr>
+                  <th>User Profile</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTableBody">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. Post Management Panel -->
+        <section class="admin-tab-panel" id="panel_posts" style="display: none;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+            <h3 style="font-size: 1.2rem;">All Published Posts</h3>
+            <div style="max-width: 300px; width: 100%;">
+              <input type="text" class="form-control" id="searchPostsInput" placeholder="Search posts by title or category...">
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="cbb-table">
+              <thead>
+                <tr>
+                  <th>Title & Location</th>
+                  <th>Author</th>
+                  <th>Category</th>
+                  <th>Engagement</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminPostsTableBody">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. Category Management Panel -->
+        <section class="admin-tab-panel" id="panel_categories" style="display: none;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <h3 style="font-size: 1.2rem;">Community Categories</h3>
+            <button class="btn btn-primary btn-sm" id="btnAddCategory">
+              <i class="fas fa-plus"></i> Add New Category
+            </button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;" id="adminCategoriesContainer">
+            <!-- Dynamically loaded category cards -->
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

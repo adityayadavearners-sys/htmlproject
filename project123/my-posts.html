@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage My Posts | Community Bulletin Board</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+  <div class="app-layout">
+    <div class="sidebar-backdrop"></div>
+
+    <!-- App Left Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="sidebar-brand-icon"><i class="fas fa-clipboard-list"></i></div>
+          <span>CommunityBoard</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="fas fa-stream"></i>
+          <span>All Posts</span>
+        </a>
+        <a href="my-posts.html" class="sidebar-link active">
+          <i class="fas fa-newspaper"></i>
+          <span>My Posts</span>
+        </a>
+
+        <div class="nav-section-title">User Space</div>
+        <a href="profile.html" class="sidebar-link">
+          <i class="fas fa-user-circle"></i>
+          <span>My Profile</span>
+        </a>
+        <a href="create-post.html" class="sidebar-link">
+          <i class="fas fa-pen-square"></i>
+          <span>Create Post</span>
+        </a>
+
+        <div class="nav-section-title">Administration</div>
+        <a href="admin.html" class="sidebar-link admin-link" id="adminSidebarLink">
+          <i class="fas fa-user-shield"></i>
+          <span>Admin Portal</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <img class="avatar avatar-sm" id="sidebarUserAvatar" src="" alt="User">
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+            <div class="sidebar-user-role" id="sidebarUserRole">Member</div>
+          </div>
+          <button class="btn btn-outline btn-sm logout-trigger" title="Log Out" style="padding: 4px 8px; border-color: transparent;">
+            <i class="fas fa-sign-out-alt" style="color: var(--danger);"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- App Main Body -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle drawer">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div style="font-weight: 700; font-size: 1.15rem; color: var(--text-main);">
+            <i class="fas fa-newspaper" style="color: var(--primary); margin-right: 6px;"></i> My Published Posts
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Notification Bell -->
+          <div class="notification-wrapper">
+            <button class="topbar-btn" id="notificationBtn" aria-label="Notifications" title="Notifications">
+              <i class="far fa-bell"></i>
+              <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+            </button>
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifications</h4>
+                <button class="notification-mark-all" id="markAllNotificationsBtn">Mark all read</button>
+              </div>
+              <ul class="notification-list" id="notificationList"></ul>
+            </div>
+          </div>
+
+          <!-- User Profile Menu -->
+          <div class="user-menu-wrapper">
+            <button class="user-profile-btn" id="userMenuBtn">
+              <img class="avatar avatar-sm" id="topbarUserAvatar" src="" alt="Avatar">
+              <span class="user-profile-name" id="topbarUserName">Member</span>
+              <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="profile.html" class="user-dropdown-item"><i class="fas fa-user-circle"></i> View Profile</a>
+              <a href="create-post.html" class="user-dropdown-item"><i class="fas fa-plus-circle"></i> Create Post</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="#" class="user-dropdown-item logout logout-trigger"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- Personal Activity Metrics -->
+        <section class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fas fa-file-alt"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="myTotalPostsCount">0</span>
+              <span class="stat-label">Published By You</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="fas fa-heart"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="myTotalLikesReceived">0</span>
+              <span class="stat-label">Total Likes Received</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-comments"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="myTotalCommentsCount">0</span>
+              <span class="stat-label">Total Discussions</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Manage Posts Action Bar -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 14px;">
+          <h2 style="font-size: 1.4rem;">Your Neighborhood Notices</h2>
+          <a href="create-post.html" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Create New Post
+          </a>
+        </div>
+
+        <!-- Post Stream Container -->
+        <div class="feed-stream" id="myPostsContainer">
+          <!-- Posts rendered dynamically -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/comments.js"></script>
+  <script src="js/posts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentUser = window.Auth.requireAuth();
+      if (!currentUser) return;
+
+      window.Auth.setupHeaderAndSidebar();
+      window.NotificationCenter.init();
+
+      // Calculate personal metrics
+      const posts = window.StorageManager.getPosts();
+      const myPosts = posts.filter(p => p.userId === currentUser.id);
+
+      const totalLikes = myPosts.reduce((acc, p) => acc + (Array.isArray(p.likes) ? p.likes.length : 0), 0);
+      const totalComments = myPosts.reduce((acc, p) => acc + window.StorageManager.getCommentsByPost(p.id).length, 0);
+
+      document.getElementById('myTotalPostsCount').textContent = myPosts.length;
+      document.getElementById('myTotalLikesReceived').textContent = totalLikes;
+      document.getElementById('myTotalCommentsCount').textContent = totalComments;
+
+      // Set filter to 'mine' and render
+      window.Posts.activeFilterType = 'mine';
+      window.Posts.activeCategory = 'all';
+      window.Posts.renderFeed('myPostsContainer');
+    });
+  </script>
+</body>
+</html>

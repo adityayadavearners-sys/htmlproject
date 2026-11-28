@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create New Post | Community Bulletin Board</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+
+  <style>
+    .create-post-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .tag-chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag-chip {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-chip-remove {
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+
+    .image-preview-box {
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      background: var(--bg-body);
+      margin-top: 8px;
+      position: relative;
+    }
+
+    .image-preview-box img {
+      max-height: 220px;
+      margin: 0 auto;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    @media (max-width: 992px) {
+      .create-post-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <div class="sidebar-backdrop"></div>
+
+    <!-- App Left Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="sidebar-brand-icon"><i class="fas fa-clipboard-list"></i></div>
+          <span>CommunityBoard</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="fas fa-stream"></i>
+          <span>All Posts</span>
+        </a>
+        <a href="my-posts.html" class="sidebar-link">
+          <i class="fas fa-newspaper"></i>
+          <span>My Posts</span>
+        </a>
+
+        <div class="nav-section-title">User Space</div>
+        <a href="profile.html" class="sidebar-link">
+          <i class="fas fa-user-circle"></i>
+          <span>My Profile</span>
+        </a>
+        <a href="create-post.html" class="sidebar-link active">
+          <i class="fas fa-pen-square"></i>
+          <span>Create Post</span>
+        </a>
+
+        <div class="nav-section-title">Administration</div>
+        <a href="admin.html" class="sidebar-link admin-link" id="adminSidebarLink">
+          <i class="fas fa-user-shield"></i>
+          <span>Admin Portal</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <img class="avatar avatar-sm" id="sidebarUserAvatar" src="" alt="User">
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+            <div class="sidebar-user-role" id="sidebarUserRole">Member</div>
+          </div>
+          <button class="btn btn-outline btn-sm logout-trigger" title="Log Out" style="padding: 4px 8px; border-color: transparent;">
+            <i class="fas fa-sign-out-alt" style="color: var(--danger);"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- App Main Body -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle drawer">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div style="font-weight: 700; font-size: 1.15rem; color: var(--text-main);">
+            <i class="fas fa-plus-circle" style="color: var(--primary); margin-right: 6px;"></i> Create Community Post
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Notification Bell -->
+          <div class="notification-wrapper">
+            <button class="topbar-btn" id="notificationBtn" aria-label="Notifications" title="Notifications">
+              <i class="far fa-bell"></i>
+              <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+            </button>
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifications</h4>
+                <button class="notification-mark-all" id="markAllNotificationsBtn">Mark all read</button>
+              </div>
+              <ul class="notification-list" id="notificationList"></ul>
+            </div>
+          </div>
+
+          <!-- User Profile Menu -->
+          <div class="user-menu-wrapper">
+            <button class="user-profile-btn" id="userMenuBtn">
+              <img class="avatar avatar-sm" id="topbarUserAvatar" src="" alt="Avatar">
+              <span class="user-profile-name" id="topbarUserName">Member</span>
+              <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="profile.html" class="user-dropdown-item"><i class="fas fa-user-circle"></i> View Profile</a>
+              <a href="my-posts.html" class="user-dropdown-item"><i class="fas fa-newspaper"></i> Manage Posts</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="#" class="user-dropdown-item logout logout-trigger"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="create-post-grid">
+          <!-- Form Card -->
+          <div class="card" style="padding: 30px;">
+            <h2 style="font-size: 1.4rem; margin-bottom: 6px;">Publish a Community Announcement</h2>
+            <p class="muted" style="font-size: 0.9rem; margin-bottom: 24px;">
+              Share verified notices, upcoming gatherings, items for trade, or requests with your neighborhood.
+            </p>
+
+            <form id="createPostForm" novalidate>
+              <!-- Post Title -->
+              <div class="form-group">
+                <label class="form-label" for="postTitle">Post Title <span class="required">*</span></label>
+                <input type="text" class="form-control" id="postTitle" placeholder="e.g. Neighborhood Garden Tool Sharing Program" required>
+                <div class="form-error" id="titleError"></div>
+              </div>
+
+              <!-- Category & Location Grid -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                  <label class="form-label" for="postCategory">Category <span class="required">*</span></label>
+                  <select class="form-select" id="postCategory" required>
+                    <!-- Dynamically populated -->
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="postLocation">Location / Area (Optional)</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fas fa-map-marker-alt input-icon"></i>
+                    <input type="text" class="form-control" id="postLocation" placeholder="e.g. Maple Town Square">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="form-group">
+                <label class="form-label" for="postDescription">Description / Details <span class="required">*</span></label>
+                <textarea class="form-control" id="postDescription" rows="6" placeholder="Provide full context, dates, contacts, or instructions..." required></textarea>
+                <div class="form-error" id="descriptionError"></div>
+              </div>
+
+              <!-- Tags input -->
+              <div class="form-group">
+                <label class="form-label" for="tagInput">Tags (Press Enter or comma to add)</label>
+                <div class="input-icon-wrapper">
+                  <i class="fas fa-hashtag input-icon"></i>
+                  <input type="text" class="form-control" id="tagInput" placeholder="Add relevant tag (e.g. Gardening, Free, Alert)">
+                </div>
+                <div class="tag-chips-container" id="tagChipsList"></div>
+              </div>
+
+              <!-- Image Upload or Preset Selector -->
+              <div class="form-group">
+                <label class="form-label">Attach Image (Optional)</label>
+                <div style="display: flex; gap: 10px; margin-bottom: 8px;">
+                  <label for="postImageFile" class="btn btn-outline btn-sm" style="cursor: pointer;">
+                    <i class="fas fa-image"></i> Choose File
+                  </label>
+                  <input type="file" id="postImageFile" accept="image/*" style="display: none;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnUseSampleImage">
+                    <i class="fas fa-magic"></i> Use Sample Photo
+                  </button>
+                  <button type="button" class="btn btn-danger-outline btn-sm" id="btnClearImage" style="display: none;">
+                    <i class="fas fa-times"></i> Remove
+                  </button>
+                </div>
+
+                <div class="image-preview-box" id="imagePreviewBox">
+                  <i class="far fa-image" style="font-size: 2rem; color: var(--text-light); margin-bottom: 6px; display: block;" id="emptyPreviewIcon"></i>
+                  <span class="muted" style="font-size: 0.8rem;" id="emptyPreviewText">No image attached. Upload or select a sample image.</span>
+                  <img id="postImagePreview" src="" alt="Preview">
+                </div>
+              </div>
+
+              <!-- Form Action Buttons -->
+              <div style="display: flex; gap: 12px; margin-top: 30px;">
+                <button type="submit" class="btn btn-primary btn-lg" style="flex: 1;">
+                  <i class="fas fa-paper-plane"></i> Publish Post
+                </button>
+                <a href="dashboard.html" class="btn btn-outline btn-lg">
+                  Cancel
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live Card Preview Panel -->
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 12px;">
+              <i class="fas fa-eye"></i> Live Feed Card Preview
+            </div>
+
+            <article class="post-card" id="livePreviewCard">
+              <header class="post-header">
+                <div class="post-author-box">
+                  <img class="avatar avatar-md" id="previewAuthorAvatar" src="" alt="Author">
+                  <div class="author-meta">
+                    <div class="author-name-row">
+                      <span class="author-name" id="previewAuthorName">Your Name</span>
+                      <span class="author-username" id="previewAuthorUsername">@username</span>
+                    </div>
+                    <span class="post-time">Just now</span>
+                  </div>
+                </div>
+              </header>
+
+              <div class="post-content">
+                <div class="post-category-tag">
+                  <span class="badge badge-primary" id="previewCategoryBadge">Announcements</span>
+                </div>
+                <h3 class="post-title" id="previewTitle">Your Post Title Preview</h3>
+                <div class="post-description" id="previewDescription">Post content will appear here in real-time as you type...</div>
+
+                <div class="post-location-tag" id="previewLocationTag" style="display: none;">
+                  <i class="fas fa-map-marker-alt" style="color: var(--primary);"></i>
+                  <span id="previewLocationText"></span>
+                </div>
+
+                <div class="post-media-container" id="previewMediaContainer" style="display: none;">
+                  <img id="previewMediaImg" src="" alt="Post image" class="post-media-img">
+                </div>
+
+                <div class="post-tags-list" id="previewTagsList"></div>
+              </div>
+
+              <footer class="post-actions-bar">
+                <div class="post-action-group">
+                  <button class="btn-post-action"><i class="far fa-heart"></i> 0</button>
+                  <button class="btn-post-action"><i class="far fa-comment-dots"></i> 0</button>
+                </div>
+                <div class="post-action-group">
+                  <button class="btn-post-action"><i class="far fa-bookmark"></i></button>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentUser = window.Auth.requireAuth();
+      if (!currentUser) return;
+
+      window.Auth.setupHeaderAndSidebar();
+      window.NotificationCenter.init();
+
+      // Populate Categories
+      const categories = window.StorageManager.getCategories();
+      const catSelect = document.getElementById('postCategory');
+      catSelect.innerHTML = categories.map(c => `
+        <option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>
+      `).join('');
+
+      // Preview setup
+      const previewAvatar = document.getElementById('previewAuthorAvatar');
+      const previewName = document.getElementById('previewAuthorName');
+      const previewUsername = document.getElementById('previewAuthorUsername');
+      if (previewAvatar) previewAvatar.src = currentUser.profileImage;
+      if (previewName) previewName.textContent = currentUser.name;
+      if (previewUsername) previewUsername.textContent = `@${currentUser.username}`;
+
+      // Form inputs
+      const titleInput = document.getElementById('postTitle');
+      const descInput = document.getElementById('postDescription');
+      const locInput = document.getElementById('postLocation');
+      const tagInput = document.getElementById('tagInput');
+      const fileInput = document.getElementById('postImageFile');
+      const sampleBtn = document.getElementById('btnUseSampleImage');
+      const clearImgBtn = document.getElementById('btnClearImage');
+
+      // Preview outputs
+      const previewTitle = document.getElementById('previewTitle');
+      const previewDesc = document.getElementById('previewDescription');
+      const previewCat = document.getElementById('previewCategoryBadge');
+      const previewLoc = document.getElementById('previewLocationTag');
+      const previewLocText = document.getElementById('previewLocationText');
+      const previewMediaCont = document.getElementById('previewMediaContainer');
+      const previewMediaImg = document.getElementById('previewMediaImg');
+      const previewTagsList = document.getElementById('previewTagsList');
+
+      let currentImageData = null;
+      let tagsArray = [];
+
+      // Input Listeners
+      titleInput.addEventListener('input', (e) => {
+        previewTitle.textContent = e.target.value.trim() || 'Your Post Title Preview';
+      });
+
+      descInput.addEventListener('input', (e) => {
+        previewDesc.textContent = e.target.value.trim() || 'Post content will appear here in real-time as you type...';
+      });
+
+      catSelect.addEventListener('change', (e) => {
+        previewCat.textContent = e.target.value;
+      });
+
+      locInput.addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          previewLoc.style.display = 'inline-flex';
+          previewLocText.textContent = val;
+        } else {
+          previewLoc.style.display = 'none';
+        }
+      });
+
+      // Tags Management
+      const tagChipsList = document.getElementById('tagChipsList');
+      function renderTags() {
+        tagChipsList.innerHTML = tagsArray.map((t, idx) => `
+          <span class="tag-chip">
+            #${escapeHTML(t)}
+            <span class="tag-chip-remove" data-idx="${idx}">&times;</span>
+          </span>
+        `).join('');
+
+        previewTagsList.innerHTML = tagsArray.map(t => `<span class="post-tag">#${escapeHTML(t)}</span>`).join('');
+
+        tagChipsList.querySelectorAll('.tag-chip-remove').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-idx'));
+            tagsArray.splice(idx, 1);
+            renderTags();
+          });
+        });
+      }
+
+      tagInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ',') {
+          e.preventDefault();
+          const raw = tagInput.value.replace(/#/g, '').replace(/,/g, '').trim();
+          if (raw && !tagsArray.includes(raw)) {
+            tagsArray.push(raw);
+            tagInput.value = '';
+            renderTags();
+          }
+        }
+      });
+
+      // Image Attachment
+      const previewImg = document.getElementById('postImagePreview');
+      const emptyIcon = document.getElementById('emptyPreviewIcon');
+      const emptyText = document.getElementById('emptyPreviewText');
+
+      function setImage(url) {
+        currentImageData = url;
+        if (url) {
+          previewImg.src = url;
+          previewImg.style.display = 'block';
+          emptyIcon.style.display = 'none';
+          emptyText.style.display = 'none';
+          clearImgBtn.style.display = 'inline-flex';
+
+          previewMediaCont.style.display = 'block';
+          previewMediaImg.src = url;
+        } else {
+          previewImg.src = '';
+          previewImg.style.display = 'none';
+          emptyIcon.style.display = 'block';
+          emptyText.style.display = 'block';
+          clearImgBtn.style.display = 'none';
+
+          previewMediaCont.style.display = 'none';
+          previewMediaImg.src = '';
+        }
+      }
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          if (file.size > 2 * 1024 * 1024) {
+            window.showToast('Please select an image smaller than 2MB', 'warning');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            setImage(event.target.result);
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      sampleBtn.addEventListener('click', () => {
+        const samplePhotos = [
+          'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80'
+        ];
+        const randomPic = samplePhotos[Math.floor(Math.random() * samplePhotos.length)];
+        setImage(randomPic);
+        window.showToast('Sample image attached', 'info');
+      });
+
+      clearImgBtn.addEventListener('click', () => {
+        fileInput.value = '';
+        setImage(null);
+      });
+
+      // Form Submit
+      const form = document.getElementById('createPostForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const title = titleInput.value.trim();
+        const description = descInput.value.trim();
+        const category = catSelect.value;
+        const location = locInput.value.trim();
+
+        let hasError = false;
+        if (!title) {
+          document.getElementById('titleError').textContent = 'Please enter a post title';
+          document.getElementById('titleError').classList.add('visible');
+          hasError = true;
+        } else {
+          document.getElementById('titleError').classList.remove('visible');
+        }
+
+        if (!description) {
+          document.getElementById('descriptionError').textContent = 'Please enter post details';
+          document.getElementById('descriptionError').classList.add('visible');
+          hasError = true;
+        } else {
+          document.getElementById('descriptionError').classList.remove('visible');
+        }
+
+        if (hasError) return;
+
+        const newPost = {
+          id: 'post_' + Date.now(),
+          userId: currentUser.id,
+          title: title,
+          description: description,
+          category: category,
+          tags: tagsArray,
+          image: currentImageData || null,
+          location: location || null,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          likes: [],
+          bookmarks: []
+        };
+
+        window.StorageManager.savePost(newPost);
+        window.showToast('Your announcement has been published to the community!', 'success');
+
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 800);
+      });
+    });
+  </script>
+</body>
+</html>

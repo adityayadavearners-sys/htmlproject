@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Bulletin Board | Your Community, One Connected Place</title>
+  
+  <!-- Font Awesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+
+  <style>
+    /* Landing page specific layout */
+    .hero-section {
+      padding: 90px 0 70px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top right, rgba(108, 99, 255, 0.08) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+      position: relative;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero Mockup Card */
+    .hero-visual-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 25px 50px -12px rgba(108, 99, 255, 0.15);
+      padding: 24px;
+      position: relative;
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Snapshot Stats Strip */
+    .snapshot-section {
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 36px 0;
+    }
+
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+
+    .snapshot-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .snapshot-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 50px;
+    }
+
+    .section-tag {
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    /* Feature Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      padding: 32px 28px;
+      transition: all var(--transition-normal);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary-border);
+    }
+
+    .feature-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.925rem;
+      line-height: 1.6;
+    }
+
+    /* How It Works Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      position: relative;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      position: relative;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px var(--primary-glow);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, #6C63FF 0%, #4739D1 100%);
+      border-radius: var(--radius-xl);
+      padding: 60px 40px;
+      color: #FFFFFF;
+      text-align: center;
+      margin: 70px 0;
+      position: relative;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .cta-banner h2 {
+      color: #FFFFFF;
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-description { margin-left: auto; margin-right: auto; }
+      .hero-cta-group { justify-content: center; }
+      .features-grid, .steps-grid, .snapshot-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title { font-size: 2.4rem; }
+      .features-grid, .steps-grid, .snapshot-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link">
+        <img src="images/logo.svg" alt="Community Bulletin Board" class="brand-logo-img">
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="main-nav-links" id="mainNavLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#howItWorks">How It Works</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="dashboard.html">Live Dashboard</a></li>
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+        <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text-content">
+          <div class="hero-badge">
+            <i class="fas fa-bullhorn"></i> The Neighborhood Digital Notice Board
+          </div>
+          <h1 class="hero-title">
+            Your Community, <span>One Connected Place.</span>
+          </h1>
+          <p class="hero-description">
+            Discover neighborhood announcements, share upcoming events, find lost pets, recommend trusted local services, and connect with people living right next door.
+          </p>
+          <div class="hero-cta-group">
+            <a href="register.html" class="btn btn-primary btn-lg">
+              <i class="fas fa-user-plus"></i> Get Started Free
+            </a>
+            <a href="dashboard.html" class="btn btn-secondary btn-lg">
+              <i class="fas fa-compass"></i> Explore Community
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Visual Card -->
+        <div class="hero-visual-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <img class="avatar avatar-md" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&h=200&q=80" alt="Priya Patel">
+              <div>
+                <h4 style="font-size: 0.95rem; margin: 0;">Priya Patel</h4>
+                <span class="muted" style="font-size: 0.8rem;">Greenwood Enclave • 2h ago</span>
+              </div>
+            </div>
+            <span class="badge badge-primary"><i class="fas fa-calendar-alt"></i> Events</span>
+          </div>
+
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Weekend Diwali & Festive Handloom Crafts Mela</h3>
+          <p class="muted" style="font-size: 0.875rem; line-height: 1.5; margin-bottom: 14px;">
+            Organic traditional sweets, clay diyas, handloom kurtas, and classical fusion music at the Community Amphitheater!
+          </p>
+
+          <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=600&q=80" alt="Market" style="border-radius: var(--radius-md); margin-bottom: 14px; width: 100%; height: 180px; object-fit: cover;">
+
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border-color); font-size: 0.85rem;">
+            <span style="color: #E11D48; font-weight: 700;"><i class="fas fa-heart"></i> 48 Likes</span>
+            <span style="color: var(--primary); font-weight: 700;"><i class="fas fa-comment"></i> 14 Comments</span>
+            <span class="badge badge-success"><i class="fas fa-check-circle"></i> Verified Host</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Snapshot Stats -->
+  <section class="snapshot-section">
+    <div class="container">
+      <div class="snapshot-grid">
+        <div class="snapshot-item">
+          <div class="snapshot-num">1,850+</div>
+          <div class="snapshot-label">Active Neighborhood Members</div>
+        </div>
+        <div class="snapshot-item">
+          <div class="snapshot-num">4,200+</div>
+          <div class="snapshot-label">Announcements & Notices Posted</div>
+        </div>
+        <div class="snapshot-item">
+          <div class="snapshot-num">98%</div>
+          <div class="snapshot-label">Issues & Help Inquiries Solved</div>
+        </div>
+        <div class="snapshot-item">
+          <div class="snapshot-num">100%</div>
+          <div class="snapshot-label">Moderated & Safe Community</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="container" id="features" style="padding: 90px 0 60px;">
+    <div class="section-header">
+      <div class="section-tag">Platform Features</div>
+      <h2 class="section-title">Everything You Need To Build A Stronger Neighborhood</h2>
+      <p class="muted">Designed from the ground up for transparent local communication, mutual assistance, and active civic participation.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-box"><i class="fas fa-bullhorn"></i></div>
+        <h3>Official Announcements</h3>
+        <p>Stay informed about emergency road closures, civic maintenance, seasonal alerts, and municipality bulletins directly in your feed.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box"><i class="fas fa-calendar-check"></i></div>
+        <h3>Events & Gatherings</h3>
+        <p>Host book clubs, neighborhood clean-ups, garage sales, and youth sports events with instant interactive RSVPs and live comment threads.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box"><i class="fas fa-paw"></i></div>
+        <h3>Lost & Found Registry</h3>
+        <p>Quickly broadcast missing pets, forgotten bicycles, or lost keys with photo attachments and localized pins to mobilize community search.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box"><i class="fas fa-hand-holding-heart"></i></div>
+        <h3>Help & Recommendations</h3>
+        <p>Ask for trusted local plumber recommendations, borrow gardening equipment, or offer assistance to elderly neighbors in need.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box"><i class="fas fa-shopping-bag"></i></div>
+        <h3>Buy & Sell Marketplace</h3>
+        <p>Exchange gently used furniture, books, plants, and baby gear locally without hefty shipping costs or sketchy stranger meetups.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box"><i class="fas fa-shield-alt"></i></div>
+        <h3>Safe & Moderated</h3>
+        <p>Every resident operates with transparent profiles. Community reporting and active administrator tools ensure spam-free, respectful discourse.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="container" id="howItWorks" style="padding: 60px 0 80px;">
+    <div class="section-header">
+      <div class="section-tag">Simple & Fast</div>
+      <h2 class="section-title">How Community Board Works</h2>
+      <p class="muted">Joining and contributing takes less than two minutes. Here is how neighbors stay in sync.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3>Join Your Neighborhood</h3>
+        <p class="muted">Create your member profile with your preferred avatar, name, and bio to represent yourself in your local zone.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3>Share & Discover</h3>
+        <p class="muted">Post news, filter by categories, browse active discussions, and bookmark helpful posts for easy reference.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3>Connect & Engage</h3>
+        <p class="muted">Like contributions, participate in nested discussions, receive real-time notifications, and build genuine community ties.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Benefits Section -->
+  <section class="container" id="benefits" style="padding: 40px 0 60px;">
+    <div style="background: #FFFFFF; border-radius: var(--radius-xl); border: 1px solid var(--border-color); padding: 50px 40px; box-shadow: var(--shadow-card);">
+      <div class="hero-grid">
+        <div>
+          <div class="section-tag">Community Benefits</div>
+          <h2 style="font-size: 2.2rem; margin-bottom: 16px;">Built For Neighbors, Governed With Care</h2>
+          <p class="muted" style="margin-bottom: 24px; font-size: 1.05rem;">
+            Traditional social media algorithm feeds prioritize rage-bait and global news. Community Bulletin Board is hyper-local, chronological, and built exclusively for neighborhood collaboration.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; gap: 12px; font-weight: 600;">
+              <i class="fas fa-check-circle" style="color: var(--success); font-size: 1.2rem;"></i>
+              <span>Zero algorithmic interference - see posts in real chronological order</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; font-weight: 600;">
+              <i class="fas fa-check-circle" style="color: var(--success); font-size: 1.2rem;"></i>
+              <span>Clear category segmentation across 8 specialized community zones</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; font-weight: 600;">
+              <i class="fas fa-check-circle" style="color: var(--success); font-size: 1.2rem;"></i>
+              <span>Full privacy compliance and robust administrator moderation queue</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-body); border-radius: var(--radius-lg); padding: 32px; border: 1px solid var(--border-color);">
+          <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+            <i class="fas fa-quote-left" style="color: var(--primary); font-size: 2rem;"></i>
+            <p style="font-size: 1.05rem; font-style: italic; color: var(--text-main);">
+              "Thanks to Community Bulletin Board, we reunited our lost rescue indie pup Sheru within 3 hours! Neighbors were cycling along Palm Avenue keeping watch. Truly invaluable for our society."
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <img class="avatar avatar-md" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&h=200&q=80" alt="Ananya Iyer">
+            <div>
+              <div style="font-weight: 700;">Ananya Iyer</div>
+              <div class="muted" style="font-size: 0.8rem;">Resident, Palm Avenue Enclave</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="cta-banner">
+      <h2>Ready To Join Your Local Community?</h2>
+      <p>Connect with your neighbors today. Browse notices, offer recommendations, and take part in local events.</p>
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a href="register.html" class="btn btn-secondary btn-lg" style="background: #FFFFFF; color: var(--primary) !important;">
+          <i class="fas fa-user-plus"></i> Create Free Account
+        </a>
+        <a href="dashboard.html" class="btn btn-outline btn-lg" style="color: #FFFFFF !important; border-color: rgba(255,255,255,0.4);">
+          <i class="fas fa-th-large"></i> Go to Dashboard
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link">
+            <img src="images/logo.svg" alt="Community Board Logo" style="height: 38px;">
+          </a>
+          <p>A centralized digital notice board platform empowering neighborhoods to communicate, share news, and thrive together.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="dashboard.html">Community Dashboard</a></li>
+            <li><a href="create-post.html">Create a Post</a></li>
+            <li><a href="dashboard.html">Browse Categories</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Categories</h4>
+          <ul class="footer-links">
+            <li><a href="dashboard.html">Announcements</a></li>
+            <li><a href="dashboard.html">Events & Meetups</a></li>
+            <li><a href="dashboard.html">Lost & Found</a></li>
+            <li><a href="dashboard.html">Buy & Sell</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Prototype Info</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Demo Login</a></li>
+            <li><a href="register.html">Register User</a></li>
+            <li><a href="README.md">Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2025 Community Bulletin Board. Built with HTML5, CSS3, &amp; Vanilla JavaScript.</div>
+        <div>Local Prototype Persistence • LocalStorage Edition</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script>
+    // Mobile Navigation Drawer Toggle for public pages
+    const mobileMenuBtn = document.getElementById('mobileMenuToggle');
+    const mainNavLinks = document.getElementById('mainNavLinks');
+
+    if (mobileMenuBtn && mainNavLinks) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mainNavLinks.classList.toggle('active');
+        const icon = mobileMenuBtn.querySelector('i');
+        if (mainNavLinks.classList.contains('active')) {
+          icon.className = 'fas fa-times';
+        } else {
+          icon.className = 'fas fa-bars';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
